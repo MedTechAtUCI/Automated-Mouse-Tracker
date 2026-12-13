@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mouse Interaction Review</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="review.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="context">Object location memory</p>
+      <h1>Mouse interaction review</h1>
+      <p>Review one trial at a time. Load human scores and optional model scores for the same mouse.</p>
+    </header>
+    <section class="inputs" aria-label="Trial files">
+      <label>Human scores <input id="human" type="file" accept=".csv"></label>
+      <label>Model scores <input id="model" type="file" accept=".csv"></label>
+      <label>Trial video <input id="video-file" type="file" accept="video/mp4,.mp4"></label>
+    </section>
+    <p id="status" role="status">Choose a score CSV to begin.</p>
+    <div class="grid">
+      <section class="panel">
+        <h2>Interactions by object</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Object</th><th>Human count</th><th>Model count</th><th>Difference</th></tr></thead>
+            <tbody id="counts"></tbody>
+          </table>
+        </div>
+        <p class="note">Difference is model count minus human count.</p>
+        <video id="video" controls preload="metadata" hidden></video>
+        <p id="video-status" class="note" role="status"></p>
+      </section>
+      <section class="panel">
+        <div class="section-heading">
+          <h2>Event log</h2>
+          <label for="object-filter">Object</label>
+          <select id="object-filter"><option value="">All objects</option></select>
+        </div>
+        <p class="note">Select a timestamp to seek when a video is loaded. Confirm the score and video clocks align first.</p>
+        <div class="table-wrap events">
+          <table>
+            <thead><tr><th>Time (s)</th><th>Object</th><th>Source</th><th>Duration (s)</th></tr></thead>
+            <tbody id="events"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
