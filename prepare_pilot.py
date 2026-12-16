@@ -95,6 +95,18 @@ def prepare(archive, output):
                 "video_file": video_path.name,
                 "score_file": "human_events.csv",
                 "pairing_status": "candidate",
+                "arena_orientation": {
+                    "rotation_degrees_counterclockwise": 90,
+                    "box_order_after_rotation": {"upper": 2, "lower": 1},
+                    "object_ids_by_box": {
+                        "1": {
+                            "Top-Left": "A1",
+                            "Top-Right": "A2",
+                            "Bottom-Left": "A4",
+                            "Bottom-Right": "A3",
+                        },
+                    },
+                },
                 "event_count": len(events),
                 "events_at_or_after_estimated_video_end": [
                     event_id for event_id, _, timestamp, _ in events

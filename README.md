@@ -15,6 +15,13 @@ Choose an output directory that does not already exist. The script needs about 2
 
 The output contains the AVI, `human_events.csv`, and `manifest.json`. The manifest records the source paths, decoded frame size, estimated video duration, and IDs of any events at or beyond that duration.
 
+For this recording, rotate the frame 90° counterclockwise to match the lab's
+reference image. Box 2 is above Box 1 in that view. Use the black stripe as
+the lab's orientation reference. For Box 1, the lab labeled top left A1,
+top right A2, bottom left A4, and bottom right A3. These labels are recorded
+in the manifest for Box 1. The annotations leave Box 2 object IDs, score
+clock alignment, and physical floor dimensions open.
+
 ## Interaction event format
 
 Human scores and future predictions use the same CSV columns. Each row represents one interaction.
